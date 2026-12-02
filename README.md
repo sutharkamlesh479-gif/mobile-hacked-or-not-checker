@@ -1,80 +1,215 @@
-# Mobile Hacked or Not Checker
+# 🛡️ Mobile Hacked or Not Checker
 
-A Python-based **Android security inspection tool** that uses Android Debug Bridge (ADB) to collect device information and look for selected indicators that may warrant further investigation.
+<p align="center">
+  <strong>ADB-Based Android Security Inspection</strong><br/>
+  Inspect selected device indicators. Understand the findings. Stay informed.
+</p>
 
-> **Important:** This project is experimental. Its findings are indicators—not proof—that a device is compromised. It may produce false positives or miss threats. Do not use it as a replacement for a trusted mobile-security product or a professional incident-response review.
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android"/>
+  <img src="https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Interface-CLI-24292F?style=for-the-badge&logo=windows-terminal&logoColor=white" alt="Command line"/>
+  <img src="https://img.shields.io/badge/Access-ADB-4285F4?style=for-the-badge&logo=android&logoColor=white" alt="ADB"/>
+  <img src="https://img.shields.io/badge/Status-Experimental-orange?style=for-the-badge" alt="Experimental"/>
+</p>
 
-## Features
+**Mobile Hacked or Not Checker** is a Python-based Android inspection utility that communicates with a connected phone through Android Debug Bridge (ADB). It checks selected root, app, ADB, network, system, certificate, and log indicators that may deserve further review.
 
-- Connects to an Android device through ADB.
-- Collects selected device and Android configuration information.
-- Checks selected indicators that may be relevant to a security review.
-- Intended for defensive inspection of devices you own or are explicitly authorized to assess.
+> [!IMPORTANT]
+> This is an experimental indicator-based checker, **not a forensic tool or a guarantee that a phone is safe or compromised**. Findings can be false positives or false negatives. A result such as “NO INDICATORS FOUND” does not prove that a device is malware-free.
 
-## Requirements
+---
 
-- Python 3 installed on your computer.
-- Android Debug Bridge (ADB) installed and available on your PATH.
-- An Android device and a USB data cable.
-- USB debugging enabled in Android Developer options.
-- A Linux environment such as Kali Linux may be used, but is not a security requirement of ADB itself.
+## ✨ What it checks
 
-## Setup
+| Inspection area | Purpose |
+|---|---|
+| 📱 Device information | Reads selected device details, Android version, security patch, and SELinux status |
+| 🔓 Root indicators | Checks selected root-related binaries, apps, and build indicators |
+| 🕵️ Known app indicators | Compares installed package names with a list of selected spyware/stalkerware identifiers |
+| ⚠️ Suspicious app names | Flags app-name patterns for manual review |
+| 🔌 ADB exposure | Checks selected ADB-related ports and configuration indicators |
+| 🌐 Network indicators | Looks for selected network/DNS anomalies |
+| 🧩 System indicators | Reviews selected Android system and developer-setting signals |
+| 📜 Logs and certificates | Checks selected log and certificate indicators |
 
-1. Install Python 3 and ADB using the instructions for your operating system.
-2. On your Android device, enable **Developer options** and then **USB debugging**.
-3. Connect the device by USB and approve the debugging authorization prompt on the device.
-4. Verify that ADB can see the device:
+The scanner combines multiple signals into a terminal report with findings and severity labels. A name, permission, port, or log entry by itself is not proof of malicious activity.
 
-   ```bash
-   adb devices
-   ```
+## 🧠 How it works
 
-   Confirm that your device appears with the status `device`. If it shows `unauthorized`, unlock the phone and approve the prompt.
+```mermaid
+flowchart TD
+    A["📱 Android phone"] --> B["🔌 USB connection"]
+    B --> C["ADB authorization"]
+    C --> D["🐍 Python scanner"]
+    D --> E["📋 Collect selected device information"]
+    E --> F["🔍 Inspect security indicators"]
+    F --> G["🧮 Summarize findings"]
+    G --> H["🖥️ Terminal report"]
+    H --> I["🧭 Manual review & next steps"]
 
-## Run
+    classDef device fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef scan fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef report fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B,C device
+    class D,E,F,G scan
+    class H,I report
+```
 
-From the folder containing the project file:
+## 🏗️ Inspection architecture
+
+```mermaid
+flowchart LR
+    subgraph PHONE["📱 ANDROID DEVICE"]
+      P1["Installed packages"]
+      P2["System properties"]
+      P3["ADB / network signals"]
+      P4["Logs & certificates"]
+    end
+
+    subgraph ENGINE["🐍 PYTHON SCANNER"]
+      E1["ADB communication"]
+      E2["Indicator checks"]
+      E3["Finding summary"]
+    end
+
+    subgraph OUTPUT["📊 TERMINAL OUTPUT"]
+      O1["Device overview"]
+      O2["Detected indicators"]
+      O3["Severity & overall status"]
+    end
+
+    PHONE --> E1
+    E1 --> E2
+    E2 --> E3
+    E3 --> OUTPUT
+```
+
+## ⚙️ Requirements
+
+- Python 3
+- Android Debug Bridge (ADB), available on your computer's PATH
+- Android phone and a USB data cable
+- USB debugging enabled on the phone
+- Authorization approved on the phone when the ADB prompt appears
+
+## 🚀 Getting started
+
+### 1. Prepare ADB
+
+Install Android Platform Tools for your operating system and make sure the `adb` command works in your terminal.
+
+### 2. Enable USB debugging
+
+On your Android phone:
+
+1. Open **Settings → About phone**.
+2. Enable **Developer options** using the build-number option (the exact path varies by manufacturer).
+3. Open **Developer options** and enable **USB debugging**.
+4. Connect the phone to your computer and approve the computer's debugging prompt.
+
+Only authorize a computer you trust. Turn USB debugging off again when you have finished inspecting the device.
+
+### 3. Verify the connection
+
+Open a terminal and run:
+
+```bash
+adb devices
+```
+
+Your phone should appear with the status `device`. If it shows `unauthorized`, unlock the phone and review the authorization prompt.
+
+### 4. Run the checker
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sutharkamlesh479-gif/mobile-hacked-or-not-checker.git
+cd mobile-hacked-or-not-checker
+```
+
+Run the scanner:
 
 ```bash
 python mobile-hacked-checker.python
 ```
 
-If the script has a different filename in your local copy, substitute that filename. Review the script before running it, and follow any additional dependencies or prompts it documents.
+Useful command options:
 
-## Interpreting results
+```bash
+python mobile-hacked-checker.python --list
+python mobile-hacked-checker.python --quick
+python mobile-hacked-checker.python --deep
+python mobile-hacked-checker.python --device DEVICE_ID
+```
 
-- Treat every warning as a lead to investigate, not a definitive malware verdict.
-- Package names, network activity, debugging settings, and system logs can be normal on legitimate devices.
-- Confirm suspicious findings using reliable sources and multiple independent checks.
-- A clean result does **not** guarantee that a device is malware-free.
+Use `--device` with the device identifier shown by `adb devices`.
 
-## Safety and privacy
+## 📊 Understanding the result
 
-- Run checks only on devices you own or have explicit permission to inspect.
-- Review the code before use and understand what information it collects.
-- Avoid publishing logs that contain personal information, device identifiers, network details, or other sensitive data.
-- This project is provided for educational and defensive security purposes.
+The terminal report summarizes device details and the indicators found by the scanner.
 
-## Current status
+- **Indicator found:** investigate the specific evidence; do not assume the device is compromised from one signal.
+- **No indicators found:** only means this scanner did not find its selected indicators during that run.
+- **Severity labels:** are prioritization hints generated by this project's rules, not a verified forensic confidence score.
 
-This is a learning project and should be considered a work in progress. Test it on supported Android versions and document verified behavior before relying on it for security decisions.
+Legitimate apps and Android features can trigger suspicious-name, permission, root, network, or log checks. Android versions and ADB permissions can also limit what the scanner can observe.
 
-## Author
+## 🔐 Safety, privacy & responsible use
+
+- Inspect only devices you own or have explicit permission to assess.
+- Read the source code before running it.
+- This project is intended for defensive inspection and learning.
+- The scanner is designed as an inspection utility; it does not claim to remove malware or repair a compromised phone.
+- Do not publish raw scan output without checking it for serial numbers, account names, IP addresses, package details, and other private information.
+- Never use a scan result alone to accuse someone of installing spyware or monitoring a device.
+
+For additional guidance, see [SECURITY.md](SECURITY.md).
+
+## 🧪 Development & testing
+
+Run the Python syntax check:
+
+```bash
+python -m py_compile mobile-hacked-checker.python
+```
+
+The GitHub Actions workflow checks Python syntax. Passing CI does **not** establish detection accuracy, Android-version compatibility, or successful testing on a physical device.
+
+Contributions and carefully sourced detection improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 📚 Project files
+
+| File | Description |
+|---|---|
+| `mobile-hacked-checker.python` | Main ADB-based Android inspection script |
+| `tests/` | Automated tests |
+| `.github/workflows/python-checks.yml` | Python syntax-check workflow |
+| `SECURITY.md` | Security policy and safe-use guidance |
+| `CONTRIBUTING.md` | Contribution guidelines |
+| `CHANGELOG.md` | Project change history |
+
+## 🗺️ Project roadmap
+
+- [x] ADB device connection and device listing
+- [x] Selected root and app-indicator checks
+- [x] Selected ADB, network, system, log, and certificate checks
+- [x] Terminal scan summary
+- [ ] Broader real-device compatibility testing
+- [ ] Improve detection rules using credible, verifiable sources
+- [ ] Expand automated tests for inspection logic
+
+Roadmap items are plans, not claims that the work is already complete.
+
+## 👨‍💻 Author
 
 **Kamlesh Suthar**
 
+*Built for learning, defensive security, and responsible experimentation.*
+
 ---
 
-*Learn. Build. Test responsibly.*
-
-## Project documentation
-
-- [Security policy](SECURITY.md) — safe use, privacy, and reporting guidance.
-- [Contributing guide](CONTRIBUTING.md) — how to propose and test changes.
-- [Changelog](CHANGELOG.md) — notable project updates.
-- [Python checks workflow](.github/workflows/python-checks.yml) — checks that the scanner source parses on pushes and pull requests.
-
-## Development status
-
-Automated CI checks Python syntax only. They do not verify detection accuracy or replace testing with a real Android device. No real-device compatibility claim is made without testing evidence.
+<p align="center">
+  <sub>⚠️ An indicator is a reason to investigate—not a verdict.</sub>
+</p>
